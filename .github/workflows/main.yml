@@ -9,3 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "Hello from the robot!"
+
+  deploy-prod:
+    needs: say-hello
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo "Deploying with secret ${{ secrets.PROD_MESSAGE }}"
